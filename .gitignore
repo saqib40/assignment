@@ -35,7 +35,6 @@ yarn-error.*
 .env*.local
 
 # not version controlled
-README.md
 .claude/
 
 # typescript
