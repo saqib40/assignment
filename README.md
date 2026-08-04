@@ -177,21 +177,6 @@ You can verify the application by following these steps:
 
 ---
 
-## Screenshots
-
-> Add screenshots here before submission.
-
-```
-screenshots/
-├── login.png
-├── home.png
-├── create-task.png
-├── filters.png
-└── settings.png
-```
-
----
-
 ## License
 
 MIT License.
