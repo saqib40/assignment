@@ -1,0 +1,26 @@
+services:
+  firebase-emulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.emulator
+    container_name: gig_tasker_firebase_emulator
+    ports:
+      - "4000:4000"  # Firebase Emulator UI Dashboard
+      - "8080:8080"  # Firestore Emulator Port
+      - "9099:9099"  # Auth Emulator Port
+    volumes:
+      - ./firebase.json:/app/firebase.json
+      - ./.firebaserc:/app/.firebaserc
+      - ./firestore.rules:/app/firestore.rules
+      - firebase-emulator-data:/app/emulator-data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:4000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  firebase-emulator-data:
+    driver: local

@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+# Install Java OpenJDK 21 (required by latest firebase-tools for Auth & Firestore emulators)
+RUN apk add --no-cache openjdk21-jre bash
+
+# Install firebase-tools globally
+RUN npm install -g firebase-tools
+
+WORKDIR /app
+
+# Create data directory for emulator persistence
+RUN mkdir -p /app/emulator-data
+
+COPY firebase.json .firebaserc firestore.rules ./
+
+EXPOSE 4000 8080 9099
+
+# Start emulators with data import/export for persistence across restarts
+CMD ["firebase", "emulators:start", "--project", "demo-gig-tasker", "--import", "/app/emulator-data", "--export-on-exit", "/app/emulator-data"]
